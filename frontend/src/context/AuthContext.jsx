@@ -41,6 +41,24 @@ export function AuthProvider({ children }) {
     return () => setUnauthorizedHandler(null);
   }, [logout]);
 
+  useEffect(() => {
+    const handleStorageChange = (event) => {
+      if (
+        event.key === null ||
+        event.key === TOKEN_STORAGE_KEY ||
+        event.key === USER_STORAGE_KEY
+      ) {
+        setToken(localStorage.getItem(TOKEN_STORAGE_KEY));
+        setUser(readStoredUser());
+      }
+    };
+
+    window.addEventListener("storage", handleStorageChange);
+    return () => {
+      window.removeEventListener("storage", handleStorageChange);
+    };
+  }, []);
+
   const value = {
     user,
     token,

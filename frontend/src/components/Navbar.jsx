@@ -10,11 +10,28 @@ export default function Navbar() {
     navigate("/login");
   };
 
+  const userInitial = user?.name?.trim()?.charAt(0)?.toUpperCase() || "U";
+
   return (
     <header className="navbar">
       <div className="navbar-inner">
         <Link to="/" className="brand">
-          <span className="brand-mark">SP</span>
+          <span className="brand-mark" aria-hidden="true">
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.1"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M12 2L21 7v10l-9 5-9-5V7l9-5z" />
+              <path d="M3 7l9 5 9-5" />
+              <path d="M12 22V12" />
+            </svg>
+          </span>
           <span>SwiftParcel</span>
         </Link>
 
@@ -72,12 +89,15 @@ export default function Navbar() {
         {isAuthenticated && user && (
           <div className="nav-user">
             <span className="user-pill">
-              {user.name}
+              <span className="user-avatar" aria-hidden="true">
+                {userInitial}
+              </span>
+              <span>{user.name}</span>
               <span className="role-chip">{user.role}</span>
             </span>
             <button
               type="button"
-              className="btn btn-outline-light"
+              className="btn btn-outline btn-sm"
               onClick={handleLogout}
             >
               Logout

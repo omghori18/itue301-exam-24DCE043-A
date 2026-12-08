@@ -105,10 +105,10 @@ export default function AgentPanel() {
                 <div key={hub._id} className="hub-card">
                   <div className="parcel-card-header">
                     <div>
-                      <div style={{ fontWeight: 700, color: "var(--navy-900)" }}>
+                      <div className="hub-name">
                         {hub.name}
                       </div>
-                      <div style={{ fontSize: "0.88rem", color: "var(--text-secondary)" }}>
+                      <div className="hub-location">
                         {hub.city} — {hub.pincode}
                       </div>
                     </div>
@@ -157,7 +157,7 @@ export default function AgentPanel() {
                         charge={parcel.charge}
                       />
                       <div className="agent-controls">
-                        <span style={{ fontSize: "0.82rem", color: "var(--text-secondary)" }}>
+                        <span className="agent-origin">
                           {parcel.originHubId?.city
                             ? `From ${parcel.originHubId.city}`
                             : "Dispatch control"}
@@ -176,7 +176,7 @@ export default function AgentPanel() {
                               : `Advance to ${nextStatus}`}
                           </button>
                         ) : (
-                          <span style={{ fontSize: "0.82rem", fontWeight: 600, color: "var(--text-muted)" }}>
+                          <span className="agent-final-state">
                             Final state ({parcel.status})
                           </span>
                         )}

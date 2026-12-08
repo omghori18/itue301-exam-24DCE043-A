@@ -96,7 +96,7 @@ export default function BookParcel() {
         </Link>
       </div>
 
-      <div className="card" style={{ maxWidth: "640px" }}>
+      <div className="card book-card">
         {error && (
           <div className="alert alert-error" role="alert">
             {error}
