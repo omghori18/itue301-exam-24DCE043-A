@@ -1,25 +1,29 @@
-require("dotenv").config();
-const express = require("express");
-const cors = require("cors");
+const loadEnv = require("./utils/loadEnv");
+const connectDB = require("./config/db");
+const app = require("./app");
+const {
+  registerParcelNotificationListener,
+} = require("./listeners/parcelNotificationListener");
 
-const app = express();
-
-app.use(cors());
-app.use(express.json());
-
-app.get("/api/v1/health", (req, res) => {
-  res.status(200).json({
-    success: true,
-    message: "SwiftParcel API is running",
-  });
-});
+loadEnv();
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, (err) => {
-  if (err) {
-    console.error(`Failed to start server on port ${PORT}:`, err.message);
+const startServer = async () => {
+  try {
+    registerParcelNotificationListener();
+    await connectDB();
+    app.listen(PORT, (err) => {
+      if (err) {
+        console.error(`Failed to start server on port ${PORT}:`, err.message);
+        process.exit(1);
+      }
+      console.log(`SwiftParcel API server running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Failed to start SwiftParcel API:", error.message);
     process.exit(1);
   }
-  console.log(`SwiftParcel API server running on port ${PORT}`);
-});
+};
+
+startServer();
