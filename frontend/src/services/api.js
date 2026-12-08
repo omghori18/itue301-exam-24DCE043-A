@@ -21,7 +21,7 @@ export class ApiError extends Error {
 
 export const apiRequest = async (endpoint, options = {}) => {
   const { auth = true, headers = {}, ...rest } = options;
-  const token = auth ? localStorage.getItem(TOKEN_STORAGE_KEY) : null;
+  const token = auth ? sessionStorage.getItem(TOKEN_STORAGE_KEY) : null;
 
   const requestHeaders = {
     "Content-Type": "application/json",

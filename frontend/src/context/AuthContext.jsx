@@ -9,7 +9,7 @@ const AuthContext = createContext(null);
 
 const readStoredUser = () => {
   try {
-    const raw = localStorage.getItem(USER_STORAGE_KEY);
+    const raw = sessionStorage.getItem(USER_STORAGE_KEY);
     return raw ? JSON.parse(raw) : null;
   } catch {
     return null;
@@ -17,19 +17,19 @@ const readStoredUser = () => {
 };
 
 export function AuthProvider({ children }) {
-  const [token, setToken] = useState(() => localStorage.getItem(TOKEN_STORAGE_KEY));
+  const [token, setToken] = useState(() => sessionStorage.getItem(TOKEN_STORAGE_KEY));
   const [user, setUser] = useState(() => readStoredUser());
 
   const logout = useCallback(() => {
-    localStorage.removeItem(TOKEN_STORAGE_KEY);
-    localStorage.removeItem(USER_STORAGE_KEY);
+    sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+    sessionStorage.removeItem(USER_STORAGE_KEY);
     setToken(null);
     setUser(null);
   }, []);
 
   const login = useCallback((nextToken, nextUser) => {
-    localStorage.setItem(TOKEN_STORAGE_KEY, nextToken);
-    localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(nextUser));
+    sessionStorage.setItem(TOKEN_STORAGE_KEY, nextToken);
+    sessionStorage.setItem(USER_STORAGE_KEY, JSON.stringify(nextUser));
     setToken(nextToken);
     setUser(nextUser);
   }, []);
@@ -42,21 +42,8 @@ export function AuthProvider({ children }) {
   }, [logout]);
 
   useEffect(() => {
-    const handleStorageChange = (event) => {
-      if (
-        event.key === null ||
-        event.key === TOKEN_STORAGE_KEY ||
-        event.key === USER_STORAGE_KEY
-      ) {
-        setToken(localStorage.getItem(TOKEN_STORAGE_KEY));
-        setUser(readStoredUser());
-      }
-    };
-
-    window.addEventListener("storage", handleStorageChange);
-    return () => {
-      window.removeEventListener("storage", handleStorageChange);
-    };
+    localStorage.removeItem(TOKEN_STORAGE_KEY);
+    localStorage.removeItem(USER_STORAGE_KEY);
   }, []);
 
   const value = {
