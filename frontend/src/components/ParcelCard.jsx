@@ -75,7 +75,7 @@ export default function ParcelCard({
             </svg>
             <div>
               <span className="meta-label">Destination</span>
-              <span className="meta-value">{destinationCity}</span>
+              <span className="meta-value destination-city">{destinationCity}</span>
             </div>
           </div>
 

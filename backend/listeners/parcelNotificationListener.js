@@ -16,7 +16,7 @@ const handleParcelBooked = async (payload) => {
 
     const endTime = new Date().toISOString();
     console.log(
-      `[Notification DONE  ${endTime}] Simulated SMS sent for ${trackingId} to ${email}`
+      `[NOTIFY] done ${endTime} - Simulated SMS sent for ${trackingId} to ${email}`
     );
   } catch (error) {
     console.error(

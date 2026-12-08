@@ -52,6 +52,8 @@ export default function BookParcel() {
         )
       : null;
 
+  const selectedHub = hubs.find((hub) => hub._id === originHubId);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
@@ -86,137 +88,249 @@ export default function BookParcel() {
     <section>
       <div className="page-header">
         <div>
+          <div className="header-eyebrow">
+            <span className="eyebrow-dot" aria-hidden="true" />
+            <span>New Dispatch</span>
+          </div>
           <h1 className="page-title">Book a Parcel</h1>
           <p className="page-subtitle">
             Dispatch from an active SwiftParcel hub with instant server-verified pricing.
           </p>
         </div>
-        <Link to="/my-parcels" className="btn btn-outline">
-          View My Parcels
-        </Link>
+        <div className="header-actions">
+          <Link to="/my-parcels" className="btn btn-outline">
+            View My Parcels
+          </Link>
+        </div>
       </div>
 
-      <div className="card book-card">
-        {error && (
-          <div className="alert alert-error" role="alert">
-            {error}
-          </div>
-        )}
+      {error && (
+        <div className="alert alert-error" role="alert">
+          <svg
+            className="alert-icon"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 8v5M12 16h.01" />
+          </svg>
+          <span>{error}</span>
+        </div>
+      )}
 
-        {bookedParcel && (
-          <div className="alert alert-success" role="status">
+      {bookedParcel && (
+        <div className="alert alert-success" role="status">
+          <svg
+            className="alert-icon"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <path d="M9 12l2 2 4-4" />
+          </svg>
+          <span>
             <strong>Booking confirmed!</strong> Tracking ID:{" "}
             <span className="tracking-code">{bookedParcel.trackingId}</span> —
             Server charge: <strong>₹{bookedParcel.charge}</strong>{" "}
             (<Link to="/my-parcels">Track in My Parcels</Link>)
-          </div>
-        )}
+          </span>
+        </div>
+      )}
 
-        {loadingHubs ? (
-          <div className="state-box">Loading operational hubs...</div>
-        ) : hubs.length === 0 ? (
-          <div className="state-box">
-            No operational hubs are currently available for new bookings.
-          </div>
-        ) : (
-          <form className="form-stack" onSubmit={handleSubmit}>
-            <div className="form-group">
-              <label htmlFor="book-hub">Origin Hub (Operational Only)</label>
-              <select
-                id="book-hub"
-                className="form-control"
-                value={originHubId}
-                onChange={(e) => setOriginHubId(e.target.value)}
-                required
-              >
-                {hubs.map((hub) => (
-                  <option key={hub._id} value={hub._id}>
-                    {hub.name} — {hub.city} ({hub.pincode})
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="grid-2">
-              <div className="form-group">
-                <label htmlFor="book-destination">Destination City</label>
-                <input
-                  id="book-destination"
-                  type="text"
-                  className="form-control"
-                  value={destinationCity}
-                  onChange={(e) => setDestinationCity(e.target.value)}
-                  placeholder="e.g. Pune"
-                  required
-                />
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="book-weight">Weight (kg)</label>
-                <input
-                  id="book-weight"
-                  type="number"
-                  step="0.1"
-                  min="0.1"
-                  className="form-control"
-                  value={weightKg}
-                  onChange={(e) => setWeightKg(e.target.value)}
-                  required
-                />
-              </div>
-            </div>
-
-            <div className="form-group">
-              <label>Service Type</label>
-              <div className="radio-row">
-                <label
-                  className={`radio-option ${
-                    serviceType === "standard" ? "selected" : ""
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="serviceType"
-                    value="standard"
-                    checked={serviceType === "standard"}
-                    onChange={(e) => setServiceType(e.target.value)}
-                  />
-                  <span>Standard (Base ₹50 + ₹20/kg)</span>
-                </label>
-                <label
-                  className={`radio-option ${
-                    serviceType === "express" ? "selected" : ""
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="serviceType"
-                    value="express"
-                    checked={serviceType === "express"}
-                    onChange={(e) => setServiceType(e.target.value)}
-                  />
-                  <span>Express (1.5× priority)</span>
-                </label>
-              </div>
-            </div>
-
-            <div className="estimate-box">
-              <span className="estimate-label">Estimated Charge</span>
-              <span className="estimate-value">
-                {estimatedCharge !== null ? `₹${estimatedCharge}` : "—"}
-              </span>
-            </div>
-
-            <button
-              type="submit"
-              className="btn btn-primary"
-              disabled={submitting}
+      {loadingHubs ? (
+        <div className="state-box">
+          <span className="state-icon" aria-hidden="true">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             >
-              {submitting ? "Booking parcel..." : "Confirm Booking"}
-            </button>
-          </form>
-        )}
-      </div>
+              <path d="M12 2L21 7v10l-9 5-9-5V7l9-5z" />
+              <path d="M3 7l9 5 9-5" />
+              <path d="M12 22V12" />
+            </svg>
+          </span>
+          <p>Loading operational hubs...</p>
+          <span className="state-hint">
+            Checking active dispatch hubs before preparing your booking form.
+          </span>
+        </div>
+      ) : hubs.length === 0 ? (
+        <div className="state-box">
+          <span className="state-icon" aria-hidden="true">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 8v4M12 16h.01" />
+            </svg>
+          </span>
+          <p>No operational hubs are currently available for new bookings.</p>
+          <span className="state-hint">
+            All regional hubs are currently offline. Please try again later.
+          </span>
+        </div>
+      ) : (
+        <div className="book-layout">
+          <div className="card">
+            <form className="form-stack" onSubmit={handleSubmit}>
+              <div className="form-section">
+                <h2 className="form-section-title">1. Route Details</h2>
+                <div className="form-group">
+                  <label htmlFor="book-hub">Origin Hub (Operational Only)</label>
+                  <select
+                    id="book-hub"
+                    className="form-control"
+                    value={originHubId}
+                    onChange={(e) => setOriginHubId(e.target.value)}
+                    required
+                  >
+                    {hubs.map((hub) => (
+                      <option key={hub._id} value={hub._id}>
+                        {hub.name} — {hub.city} ({hub.pincode})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="grid-2">
+                  <div className="form-group">
+                    <label htmlFor="book-destination">Destination City</label>
+                    <input
+                      id="book-destination"
+                      type="text"
+                      className="form-control"
+                      value={destinationCity}
+                      onChange={(e) => setDestinationCity(e.target.value)}
+                      placeholder="e.g. Pune"
+                      required
+                    />
+                  </div>
+
+                  <div className="form-group">
+                    <label htmlFor="book-weight">Weight (kg)</label>
+                    <input
+                      id="book-weight"
+                      type="number"
+                      step="0.1"
+                      min="0.1"
+                      className="form-control"
+                      value={weightKg}
+                      onChange={(e) => setWeightKg(e.target.value)}
+                      required
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="form-section">
+                <h2 className="form-section-title">2. Service Tier</h2>
+                <div className="form-group">
+                  <label>Service Type</label>
+                  <div className="radio-row">
+                    <label
+                      className={`radio-option ${
+                        serviceType === "standard" ? "selected" : ""
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="serviceType"
+                        value="standard"
+                        checked={serviceType === "standard"}
+                        onChange={(e) => setServiceType(e.target.value)}
+                      />
+                      <span>Standard (Base ₹50 + ₹20/kg)</span>
+                    </label>
+                    <label
+                      className={`radio-option ${
+                        serviceType === "express" ? "selected" : ""
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="serviceType"
+                        value="express"
+                        checked={serviceType === "express"}
+                        onChange={(e) => setServiceType(e.target.value)}
+                      />
+                      <span>Express (1.5× priority)</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                className="btn btn-primary btn-lg"
+                disabled={submitting}
+              >
+                {submitting ? "Booking parcel..." : "Confirm Booking"}
+              </button>
+            </form>
+          </div>
+
+          <aside className="estimate-panel" aria-label="Estimated charge summary">
+            <div className="estimate-eyebrow">
+              <span className="estimate-dot" aria-hidden="true" />
+              <span>Estimated Charge</span>
+            </div>
+            <div className="estimate-value">
+              {estimatedCharge !== null ? `₹${estimatedCharge}` : "—"}
+            </div>
+            <div className="estimate-divider" />
+            <div className="estimate-summary">
+              <div className="estimate-row">
+                <span>Origin Hub</span>
+                <strong>{selectedHub ? selectedHub.city : "—"}</strong>
+              </div>
+              <div className="estimate-row">
+                <span>Weight</span>
+                <strong>
+                  {Number.isFinite(parsedWeight) && parsedWeight > 0
+                    ? `${parsedWeight} kg`
+                    : "—"}
+                </strong>
+              </div>
+              <div className="estimate-row">
+                <span>Service</span>
+                <strong>
+                  {serviceType === "express" ? "Express (1.5×)" : "Standard"}
+                </strong>
+              </div>
+            </div>
+            <p className="estimate-note">
+              Final charge is verified and calculated on the server when you confirm booking.
+            </p>
+          </aside>
+        </div>
+      )}
     </section>
   );
 }
